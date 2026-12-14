@@ -1,4 +1,5 @@
 import { BottomSheet } from './BottomSheet';
+import { getNextDays } from '../utils/localDate';
 
 interface DateMoveSelectorProps {
   isOpen: boolean;
@@ -6,23 +7,6 @@ interface DateMoveSelectorProps {
   onSelectDate: (date: string) => void;
   currentDate: string;
   isMobile: boolean;
-}
-
-function getNextDays(baseDate: string, count: number = 7): { date: string; label: string }[] {
-  const days: { date: string; label: string }[] = [];
-  const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
-  const base = new Date(baseDate);
-
-  for (let i = 1; i <= count; i++) {
-    const nextDate = new Date(base);
-    nextDate.setDate(base.getDate() + i);
-    const dateStr = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}-${String(nextDate.getDate()).padStart(2, '0')}`;
-    const dayName = dayNames[nextDate.getDay()];
-    const month = nextDate.getMonth() + 1;
-    const day = nextDate.getDate();
-    days.push({ date: dateStr, label: `${month}/${day} (${dayName})` });
-  }
-  return days;
 }
 
 export function DateMoveSelector({

@@ -1,5 +1,6 @@
 // T05: 달력 팝업 컴포넌트
 import { useState } from 'react';
+import { fromLocalDateKey, toLocalDateKey } from '../utils/localDate';
 
 interface CalendarPopupProps {
   selectedDate: string;
@@ -11,7 +12,7 @@ const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
 const MONTHS = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
 
 export function CalendarPopup({ selectedDate, onSelect, onClose }: CalendarPopupProps) {
-  const selected = new Date(selectedDate);
+  const selected = fromLocalDateKey(selectedDate);
   const [viewYear, setViewYear] = useState(selected.getFullYear());
   const [viewMonth, setViewMonth] = useState(selected.getMonth());
 
@@ -43,8 +44,7 @@ export function CalendarPopup({ selectedDate, onSelect, onClose }: CalendarPopup
 
   const handleDateClick = (day: number) => {
     const date = new Date(viewYear, viewMonth, day);
-    const dateStr = date.toISOString().split('T')[0];
-    onSelect(dateStr);
+    onSelect(toLocalDateKey(date));
   };
 
   const isToday = (day: number) => {
@@ -96,8 +96,7 @@ export function CalendarPopup({ selectedDate, onSelect, onClose }: CalendarPopup
           {cells}
         </div>
         <button className="calendar-today-btn" onClick={() => {
-          const todayStr = new Date().toISOString().split('T')[0];
-          onSelect(todayStr);
+          onSelect(toLocalDateKey(new Date()));
         }}>
           오늘
         </button>

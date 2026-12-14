@@ -1,3 +1,4 @@
+import { getNextDays, toLocalDateKey } from './utils/localDate';
 import { useState, useEffect } from 'react';
 import { TodoInput } from './components/TodoInput';
 import { TodoList } from './components/TodoList';
@@ -10,7 +11,7 @@ import type { Todo, Category } from './types/todo';
 import './App.css';
 
 function getToday(): string {
-  return new Date().toISOString().split('T')[0];
+  return toLocalDateKey(new Date());
 }
 
 // T14: 정렬 로직 - 완료 우선, 시간순, 생성순
@@ -36,23 +37,6 @@ function sortTodos(todos: Todo[]): Todo[] {
 }
 
 // 다음 7일 계산
-function getNextDays(baseDate: string): { date: string; label: string }[] {
-  const days: { date: string; label: string }[] = [];
-  const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
-  const base = new Date(baseDate);
-
-  for (let i = 1; i <= 7; i++) {
-    const nextDate = new Date(base);
-    nextDate.setDate(base.getDate() + i);
-    const dateStr = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}-${String(nextDate.getDate()).padStart(2, '0')}`;
-    const dayName = dayNames[nextDate.getDay()];
-    const month = nextDate.getMonth() + 1;
-    const day = nextDate.getDate();
-    days.push({ date: dateStr, label: `${month}/${day} (${dayName})` });
-  }
-  return days;
-}
-
 function App() {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [loading, setLoading] = useState(true);
